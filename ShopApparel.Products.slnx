@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="ShopApparel.Products.API/ShopApparel.Products.API.csproj" />
+  <Project Path="ShopApparel.Products.Application/ShopApparel.Products.Application.csproj" />
+  <Project Path="ShopApparel.Products.Domain/ShopApparel.Products.Domain.csproj" />
+  <Project Path="ShopApparel.Products.Infrastructure/ShopApparel.Products.Infrastructure.csproj" />
 </Solution>
