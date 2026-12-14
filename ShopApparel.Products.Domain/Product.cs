@@ -4,9 +4,15 @@
     {
         public int Id { get; set; }
 
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
-        public string Description { get; set; }
+        public string Description { get; set; } = string.Empty;
+
+        public string Sku { get; set; } = string.Empty;
+
+        public int CategoryId { get; set; }
+
+        public ProductStatus Status { get; set; } = ProductStatus.Active;
 
         public List<DigitalMedia> DigitalMedia { get; set; }
 
@@ -14,7 +20,7 @@
 
         public decimal? SalePrice { get; set; }
 
-        public string Currency { get; set; }
+        public string Currency { get; set; } = "USD";
 
         public int[] ColorCode { get; set; }
 
