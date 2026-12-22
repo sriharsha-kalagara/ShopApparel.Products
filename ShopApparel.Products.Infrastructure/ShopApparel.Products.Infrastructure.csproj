@@ -10,7 +10,16 @@
     <ProjectReference Include="..\ShopApparel.Products.Application\ShopApparel.Products.Application.csproj" />
     <ProjectReference Include="..\ShopApparel.Products.Domain\ShopApparel.Products.Domain.csproj" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+    <PackageReference Include="Azure.Data.Tables" Version="12.13.0" />
+    <PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" Version="1.6.0" />
+    <PackageReference Include="Microsoft.ApplicationInsights" Version="3.2.0" />
+    <PackageReference Include="Microsoft.ApplicationInsights.AspNetCore" Version="3.2.0" />
+    <PackageReference Include="Microsoft.ApplicationInsights.DependencyCollector" Version="2.23.0" />
+    <PackageReference Include="Microsoft.Azure.Cosmos" Version="3.65.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.ApplicationInsights" Version="2.23.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="OpenTelemetry.Api" Version="1.22.0" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="7.3.0" />
   </ItemGroup>
 
 </Project>
