@@ -17,6 +17,7 @@ namespace ShopApparel.Products.API
             var builder = WebApplication.CreateBuilder(args);
 
             Startup startup = new Startup(builder.Configuration);
+            startup.AddAzureMonitor(builder);
             startup.ConfigServices(builder.Services);
             builder.Services.AddOpenApi();
 

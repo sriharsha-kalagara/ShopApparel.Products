@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+﻿using Azure.Monitor.OpenTelemetry.AspNetCore;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Newtonsoft.Json;
+using Scalar.AspNetCore;
 using ShopApparel.Products.API.Middleware;
 using ShopApparel.Products.Application.Handlers;
 using ShopApparel.Products.Infrastructure;
@@ -10,11 +12,24 @@ namespace ShopApparel.Products.API
     public class Startup(IConfigurationManager configuration)
     {
         private readonly IConfigurationManager configuration = configuration;
+
+        public void AddAzureMonitor(WebApplicationBuilder builder)
+        {
+
+            builder.Services.AddOpenTelemetry()
+                .UseAzureMonitor(options =>
+                {
+                    options.ConnectionString = configuration["AzureMonitor:ConnectionString"];
+                });
+            builder.Logging.SetMinimumLevel(LogLevel.Information);
+        }
         public void ConfigServices(IServiceCollection services)
         {
             services.AddHealthChecks();
             services.AddInfrastructureServices(configuration);
             services.AddControllers();
+            services.AddEndpointsApiExplorer();
+            services.AddApiDocumentation(null);
         }
 
         public void ConfigureWolverine(WebApplicationBuilder webApplicationBuilder)
@@ -31,11 +46,20 @@ namespace ShopApparel.Products.API
         {
             // Configure the HTTP request pipeline.
             app.UseGlobalExceptionHandler();
-            app.UseGlobalTracing();
 
             if (app.Environment.IsDevelopment())
             {
-                app.MapOpenApi();
+                app.MapOpenApi("/swagger/v1/{documentName}.json").AllowAnonymous();
+                app.MapScalarApiReference(options =>
+                {
+                    options.OpenApiRoutePattern = "/swagger/v1/{documentName}.json";
+                    options.AddDocument("swagger");
+
+                    options.DisableAgent()
+                    .HideClientButton()
+                    .DisableMcp()
+                    .DisableTelemetry();
+                }).AllowAnonymous();
             }
 
             app.UseHttpsRedirection();

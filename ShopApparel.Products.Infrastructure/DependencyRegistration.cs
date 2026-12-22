@@ -1,3 +1,4 @@
+using Microsoft.Azure.Cosmos;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using ShopApparel.Products.Application.Interface;
@@ -19,6 +20,10 @@ public static class DependencyRegistration
 
     private static void AddCosmos(this IServiceCollection services, IConfiguration configuration)
     {
-
+        services.AddSingleton<CosmosClient>(sp =>
+        {
+            var connectionString = "";
+            return new CosmosClient(connectionString);
+        });
     }
 }
