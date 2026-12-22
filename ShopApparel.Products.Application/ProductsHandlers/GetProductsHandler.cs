@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace ShopApparel.Products.Application.Handlers
+namespace ShopApparel.Products.Application.ProductsHandlers
 {
     public class GetProductsHandler(IProductsRepository productsRepository)
     {

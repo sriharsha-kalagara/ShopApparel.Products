@@ -30,4 +30,8 @@
     <PackageReference Include="WolverineFx.RuntimeCompilation" Version="7.3.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="InventoryHandler\" />
+  </ItemGroup>
+
 </Project>

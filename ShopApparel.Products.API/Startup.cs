@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Newtonsoft.Json;
 using Scalar.AspNetCore;
 using ShopApparel.Products.API.Middleware;
-using ShopApparel.Products.Application.Handlers;
+using ShopApparel.Products.Application.ProductsHandlers;
 using ShopApparel.Products.Infrastructure;
 using Wolverine;
 
