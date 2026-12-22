@@ -1,22 +1,24 @@
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using ShopApparel.Products.Application.Abstractions;
-using ShopApparel.Products.Infrastructure.Persistence;
-using ShopApparel.Products.Infrastructure.Persistence.Repositories;
+using ShopApparel.Products.Application.Interface;
+using ShopApparel.Products.Infrastructure.Cosmos;
 
 namespace ShopApparel.Products.Infrastructure;
 
 public static class DependencyRegistration
 {
-    public static IServiceCollection AddProductsInfrastructure(
+    public static IServiceCollection AddInfrastructureServices(
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddDbContext<ProductsDbContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("ProductsDatabase")));
-        services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddCosmos(configuration);
+        services.AddScoped<IProductsRepository, ProductsRepository>();
 
         return services;
+    }
+
+    private static void AddCosmos(this IServiceCollection services, IConfiguration configuration)
+    {
+
     }
 }
